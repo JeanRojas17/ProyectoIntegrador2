@@ -9,43 +9,44 @@ use App\Models\Envio;
 use App\Models\Ruta;
 use App\Models\Vehiculo;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class EnvioController extends Controller
 {
-  public function index(Request $request)
-{
-    $user = $request->user();
-    $estado = $request->input('estado');
-    $rutaId = $request->input('ruta_id');
-    $conductorId = $request->input('conductor_id');
-    $buscar = $request->input('buscar');
+    public function index(Request $request)
+    {
+        $user = $request->user();
+        $estado = $request->input('estado');
+        $rutaId = $request->input('ruta_id');
+        $conductorId = $request->input('conductor_id');
+        $buscar = $request->input('buscar');
 
-    $envios = Envio::with(['cliente', 'conductor', 'vehiculo', 'ruta'])
-        ->when($user->esConductor(), fn ($q) => $q->where('conductor_id', $user->conductor?->id ?? 0))
-        ->when($user->esCliente(), fn ($q) => $q->where('cliente_id', $user->cliente?->id ?? 0))
-        ->when($estado, fn ($q, $estado) => $q->where('estado', $estado))
-        ->when($rutaId, fn ($q, $rutaId) => $q->where('ruta_id', $rutaId))
-        ->when($conductorId, fn ($q, $conductorId) => $q->where('conductor_id', $conductorId))
-        ->when($buscar, function ($query, $buscar) {
-            $query->where(function ($q) use ($buscar) {
-                $q->where('codigo', 'like', "%{$buscar}%")
-                  ->orWhereHas('cliente', fn ($c) => $c->where('nombre', 'like', "%{$buscar}%"))
-                  ->orWhere('direccion_origen', 'like', "%{$buscar}%")
-                  ->orWhere('direccion_destino', 'like', "%{$buscar}%");
-            });
-        })
-        ->latest()
-        ->paginate(10)
-        ->withQueryString();
+        $envios = Envio::with(['cliente', 'conductor', 'vehiculo', 'ruta'])
+            ->when($user->esConductor(), fn ($q) => $q->where('conductor_id', $user->conductor?->id ?? 0))
+            ->when($user->esCliente(), fn ($q) => $q->where('cliente_id', $user->cliente?->id ?? 0))
+            ->when($estado, fn ($q, $estado) => $q->where('estado', $estado))
+            ->when($rutaId, fn ($q, $rutaId) => $q->where('ruta_id', $rutaId))
+            ->when($conductorId, fn ($q, $conductorId) => $q->where('conductor_id', $conductorId))
+            ->when($buscar, function ($query, $buscar) {
+                $query->where(function ($q) use ($buscar) {
+                    $q->where('codigo', 'like', "%{$buscar}%")
+                        ->orWhereHas('cliente', fn ($c) => $c->where('nombre', 'like', "%{$buscar}%"))
+                        ->orWhere('direccion_origen', 'like', "%{$buscar}%")
+                        ->orWhere('direccion_destino', 'like', "%{$buscar}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
-    // Pasar las rutas y conductores para los selects de los filtros
-    $rutas = Ruta::orderBy('origen')->get();
-    $conductores = Conductor::orderBy('nombres')->get();
+        // Pasar las rutas y conductores para los selects de los filtros
+        $rutas = Ruta::orderBy('origen')->get();
+        $conductores = Conductor::orderBy('nombres')->get();
 
-    return view('envios.index', compact('envios', 'rutas', 'conductores'));
-}
+        return view('envios.index', compact('envios', 'rutas', 'conductores'));
+    }
 
     public function create(): View
     {
@@ -54,10 +55,17 @@ class EnvioController extends Controller
 
     public function store(EnvioRequest $request): RedirectResponse
     {
-        Envio::create($request->validated());
+        $datos = $request->validated();
+
+        $envio = DB::transaction(function () use ($datos) {
+            $envio = Envio::create($datos + ['codigo' => 'TMP-'.uniqid()]);
+            $envio->update(['codigo' => sprintf('ENV-%05d', $envio->id)]);
+
+            return $envio;
+        });
 
         return redirect()->route('envios.index')
-            ->with('success', 'Envío registrado correctamente.');
+            ->with('success', 'Envío registrado correctamente: '.$envio->codigo.'.');
     }
 
     public function show(Envio $envio): View

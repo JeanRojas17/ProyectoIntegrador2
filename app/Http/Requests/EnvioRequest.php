@@ -18,10 +18,6 @@ class EnvioRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'codigo' => [
-                'required', 'string', 'max:20',
-                Rule::unique('envios', 'codigo')->ignore($this->route('envio')),
-            ],
             'cliente_id' => ['required', 'exists:clientes,id'],
             'conductor_id' => ['required', 'exists:conductores,id'],
             'vehiculo_id' => ['required', 'exists:vehiculos,id'],
@@ -32,7 +28,6 @@ class EnvioRequest extends FormRequest
             'descripcion_carga' => ['required', 'string', 'max:1000'],
             'peso_kg' => ['required', 'numeric', 'min:0.01'],
             'volumen_m3' => ['required', 'numeric', 'min:0.01'],
-            'valor_declarado' => ['nullable', 'numeric', 'min:0'],
             'estado' => ['required', Rule::in(['pendiente', 'en_transito', 'entregado', 'cancelado'])],
         ];
     }
@@ -81,7 +76,6 @@ class EnvioRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'codigo' => 'código',
             'cliente_id' => 'cliente',
             'conductor_id' => 'conductor',
             'vehiculo_id' => 'vehículo',
@@ -92,7 +86,6 @@ class EnvioRequest extends FormRequest
             'descripcion_carga' => 'descripción de la carga',
             'peso_kg' => 'peso (kg)',
             'volumen_m3' => 'volumen (m³)',
-            'valor_declarado' => 'valor declarado',
             'estado' => 'estado',
         ];
     }

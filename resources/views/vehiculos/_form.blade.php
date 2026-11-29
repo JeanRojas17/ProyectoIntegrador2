@@ -9,8 +9,8 @@
     <div class="row g-3">
         <div class="col-md-3">
             <label class="form-label">Placa</label>
-            <input type="text" name="placa" class="form-control @error('placa') is-invalid @enderror"
-                   value="{{ old('placa', $vehiculo->placa ?? '') }}" required>
+            <input type="text" name="placa" class="form-control text-uppercase @error('placa') is-invalid @enderror"
+                   value="{{ old('placa', $vehiculo->placa ?? '') }}" maxlength="6" placeholder="ABC123" required>
             @error('placa')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="col-md-3">
