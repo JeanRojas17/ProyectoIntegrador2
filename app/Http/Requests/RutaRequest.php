@@ -16,8 +16,6 @@ class RutaRequest extends FormRequest
         return [
             'origen' => ['required', 'string', 'max:100'],
             'destino' => ['required', 'string', 'max:100', 'different:origen'],
-            'distancia_km' => ['required', 'numeric', 'min:0.01'],
-            'tiempo_estimado_horas' => ['nullable', 'numeric', 'min:0.01'],
         ];
     }
 
@@ -35,8 +33,6 @@ class RutaRequest extends FormRequest
         return [
             'origen' => 'origen',
             'destino' => 'destino',
-            'distancia_km' => 'distancia (km)',
-            'tiempo_estimado_horas' => 'tiempo estimado (horas)',
         ];
     }
 }

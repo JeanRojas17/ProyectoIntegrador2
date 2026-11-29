@@ -9,9 +9,7 @@
     <div class="row g-3">
         <div class="col-md-3">
             <label class="form-label">Código</label>
-            <input type="text" name="codigo" class="form-control @error('codigo') is-invalid @enderror"
-                   value="{{ old('codigo', $envio->codigo ?? 'ENV-' . strtoupper(uniqid())) }}" required>
-            @error('codigo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <input type="text" class="form-control" value="{{ $envio->codigo ?? 'Se generará al guardar' }}" readonly>
         </div>
         <div class="col-md-3">
             <label class="form-label">Fecha de envío</label>
@@ -76,19 +74,25 @@
             </select>
             @error('ruta_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-        <div class="col-md-6">
-            <label class="form-label">Dirección de recojo (origen)</label>
-            <input type="text" name="direccion_origen" class="form-control @error('direccion_origen') is-invalid @enderror"
-                   value="{{ old('direccion_origen', $envio->direccion_origen ?? '') }}"
-                   placeholder="Ej: Cra 54 #43-23, La Floresta, Cali" required>
-            @error('direccion_origen')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="col-12">
+            <x-direccion-colombia
+                name="direccion_origen"
+                label="Dirección de recojo (origen)"
+                :value="$envio->direccion_origen ?? ''"
+                :required="true"
+                id-prefix="envio_origen"
+                accent="#0d6efd"
+            />
         </div>
-        <div class="col-md-6">
-            <label class="form-label">Dirección de entrega (destino)</label>
-            <input type="text" name="direccion_destino" class="form-control @error('direccion_destino') is-invalid @enderror"
-                   value="{{ old('direccion_destino', $envio->direccion_destino ?? '') }}"
-                   placeholder="Ej: Calle 5 #12-34, El Granada, Cali" required>
-            @error('direccion_destino')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="col-12">
+            <x-direccion-colombia
+                name="direccion_destino"
+                label="Dirección de entrega (destino)"
+                :value="$envio->direccion_destino ?? ''"
+                :required="true"
+                id-prefix="envio_destino"
+                accent="#198754"
+            />
         </div>
         <div class="col-12">
             <label class="form-label">Descripción de la carga</label>
@@ -106,12 +110,6 @@
             <input type="number" step="0.01" name="volumen_m3" class="form-control @error('volumen_m3') is-invalid @enderror"
                    value="{{ old('volumen_m3', $envio->volumen_m3 ?? '') }}" required>
             @error('volumen_m3')<div class="invalid-feedback">{{ $message }}</div>@enderror
-        </div>
-        <div class="col-md-6">
-            <label class="form-label">Valor declarado</label>
-            <input type="number" step="0.01" name="valor_declarado" class="form-control @error('valor_declarado') is-invalid @enderror"
-                   value="{{ old('valor_declarado', $envio->valor_declarado ?? '') }}">
-            @error('valor_declarado')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
     </div>
 

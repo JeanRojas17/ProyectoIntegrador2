@@ -9,9 +9,6 @@
                 <button type="button" id="btnVerRutaForm" class="btn btn-sm btn-primary">
                     <i class="bi bi-signpost-2"></i> Trazar ruta
                 </button>
-                <button type="button" id="btnUsarDistancia" class="btn btn-sm btn-outline-secondary" hidden>
-                    <i class="bi bi-check2-circle"></i> Usar datos calculados
-                </button>
             </div>
         </div>
 
@@ -24,8 +21,6 @@
     MapaRBL.iniciar('mapaFormRutas');
 
     var infoForm = document.getElementById('infoFormRutas');
-    var btnUsarDistancia = document.getElementById('btnUsarDistancia');
-    var datosCalculados = null;
 
     function mostrarInfo(clase, mensaje) {
         infoForm.hidden = false;
@@ -43,7 +38,6 @@
         }
 
         mostrarInfo('alert-info', '<span class="spinner-border spinner-border-sm"></span> Buscando la ruta...');
-        btnUsarDistancia.hidden = true;
 
         MapaRBL.trazarRuta(origen, destino, function (resultado) {
             if (!resultado) {
@@ -51,25 +45,11 @@
                 return;
             }
 
-            datosCalculados = resultado;
-            btnUsarDistancia.hidden = false;
-
             mostrarInfo('alert-success',
                 'Distancia por carretera: <strong>' + resultado.distanciaKm.toFixed(1) + ' km</strong> · ' +
                 'Tiempo estimado: <strong>' + resultado.horas.toFixed(1) + ' h</strong>'
             );
         });
-    });
-
-    btnUsarDistancia.addEventListener('click', function () {
-        if (!datosCalculados) {
-            return;
-        }
-
-        document.querySelector('input[name="distancia_km"]').value = datosCalculados.distanciaKm.toFixed(2);
-        document.querySelector('input[name="tiempo_estimado_horas"]').value = datosCalculados.horas.toFixed(2);
-
-        mostrarInfo('alert-success', 'La distancia y el tiempo del formulario se actualizaron con los datos del mapa.');
     });
 
     // Si el formulario ya trae origen y destino (al editar), se muestra la ruta de una vez

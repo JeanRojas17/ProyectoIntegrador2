@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Cliente;
 use App\Models\Conductor;
+use App\Models\Envio;
 use App\Models\Ruta;
 use App\Models\User;
 use App\Models\Vehiculo;
@@ -37,13 +38,26 @@ class CapacidadVehiculoTest extends TestCase
             ->post(route('envios.store'), $this->datos($vehiculo, 9))
             ->assertRedirect(route('envios.index'));
 
-        $this->assertDatabaseHas('envios', ['codigo' => 'ENV-CAP-001', 'volumen_m3' => 9]);
+        $envio = Envio::where('volumen_m3', 9)->firstOrFail();
+
+        $this->assertMatchesRegularExpression('/^ENV-\d{5}$/', $envio->codigo);
+    }
+
+    public function test_permite_actualizar_un_envio_existente_con_su_mismo_volumen(): void
+    {
+        $this->seed();
+
+        $envio = Envio::first();
+
+        $this->actingAs(User::where('rol', 'administrador')->first())
+            ->put(route('envios.update', $envio), $this->datos($envio->vehiculo, (float) $envio->volumen_m3))
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('envios.index'));
     }
 
     private function datos(Vehiculo $vehiculo, float $volumen): array
     {
         return [
-            'codigo' => 'ENV-CAP-001',
             'cliente_id' => Cliente::first()->id,
             'conductor_id' => Conductor::first()->id,
             'vehiculo_id' => $vehiculo->id,
