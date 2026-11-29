@@ -32,7 +32,9 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'))
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('dashboard')
             ->with('success', 'Inicio de sesión exitoso.');
     }
 

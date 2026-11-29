@@ -9,28 +9,18 @@
     <div class="row g-3">
         <div class="col-md-4">
             <label class="form-label">Origen</label>
-            <input type="text" name="origen" class="form-control @error('origen') is-invalid @enderror"
+            <input type="text" name="origen" class="form-control text-uppercase @error('origen') is-invalid @enderror"
                    value="{{ old('origen', $ruta->origen ?? '') }}" required>
             @error('origen')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="col-md-4">
             <label class="form-label">Destino</label>
-            <input type="text" name="destino" class="form-control @error('destino') is-invalid @enderror"
+            <input type="text" name="destino" class="form-control text-uppercase @error('destino') is-invalid @enderror"
                    value="{{ old('destino', $ruta->destino ?? '') }}" required>
             @error('destino')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-        <div class="col-md-4">
-            <label class="form-label">Distancia (km)</label>
-            <input type="number" step="0.01" name="distancia_km" class="form-control @error('distancia_km') is-invalid @enderror"
-                   value="{{ old('distancia_km', $ruta->distancia_km ?? '') }}" required>
-            @error('distancia_km')<div class="invalid-feedback">{{ $message }}</div>@enderror
-        </div>
-        <div class="col-md-4">
-            <label class="form-label">Tiempo estimado (horas)</label>
-            <input type="number" step="0.01" name="tiempo_estimado_horas"
-                   class="form-control @error('tiempo_estimado_horas') is-invalid @enderror"
-                   value="{{ old('tiempo_estimado_horas', $ruta->tiempo_estimado_horas ?? '') }}">
-            @error('tiempo_estimado_horas')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="col-12">
+            <small class="text-muted">La distancia y el tiempo se calculan automáticamente al guardar.</small>
         </div>
     </div>
 

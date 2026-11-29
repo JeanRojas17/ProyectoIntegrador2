@@ -40,11 +40,14 @@
                    value="{{ old('email', $cliente->email ?? '') }}">
             @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-        <div class="col-md-4">
-            <label class="form-label">Dirección</label>
-            <input type="text" name="direccion" class="form-control @error('direccion') is-invalid @enderror"
-                   value="{{ old('direccion', $cliente->direccion ?? '') }}">
-            @error('direccion')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="col-12">
+            <x-direccion-colombia
+                name="direccion"
+                label="Dirección"
+                :value="$cliente->direccion ?? ''"
+                :required="false"
+                id-prefix="cliente_direccion"
+            />
         </div>
     </div>
 

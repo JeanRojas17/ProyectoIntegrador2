@@ -71,9 +71,9 @@ Route::middleware(['auth', 'solo.lectura'])->group(function () {
         });
 
     // -----------------------------------------------------------------
-    // Lectura general: administrador y usuario de consulta
+    // Lectura general: administrador
     // -----------------------------------------------------------------
-    Route::middleware('role:administrador,consulta')->group(function () {
+    Route::middleware('role:administrador')->group(function () {
         Route::get('clientes', [ClienteController::class, 'index'])->name('clientes.index');
         Route::get('clientes/{cliente}', [ClienteController::class, 'show'])->whereNumber('cliente')->name('clientes.show');
 
@@ -88,10 +88,10 @@ Route::middleware(['auth', 'solo.lectura'])->group(function () {
     });
 
     // -----------------------------------------------------------------
-    // Rutas y mapa: administrador, consulta y conductor (solo lectura)
+    // Rutas y mapa: administrador y conductor (solo lectura)
     // El conductor solo ve las rutas de sus envíos asignados.
     // -----------------------------------------------------------------
-    Route::middleware('role:administrador,consulta,conductor')->group(function () {
+    Route::middleware('role:administrador,conductor')->group(function () {
         Route::get('rutas', [RutaController::class, 'index'])->name('rutas.index');
         Route::get('rutas/{ruta}', [RutaController::class, 'show'])->whereNumber('ruta')->name('rutas.show');
 

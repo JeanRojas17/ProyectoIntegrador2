@@ -85,7 +85,7 @@
                     </a>
                 </li>
 
-                @if ($usuario->esAdministrador() || $usuario->esConsulta())
+                @if ($usuario->esAdministrador())
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('clientes.*') ? 'active' : '' }}" href="{{ route('clientes.index') }}">
                             <i class="bi bi-people"></i> Clientes
@@ -111,7 +111,7 @@
                     </li>
                 @endif
 
-                @if ($usuario->esAdministrador() || $usuario->esConsulta() || $usuario->esConductor())
+                @if ($usuario->esAdministrador() || $usuario->esConductor())
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('rutas.*') ? 'active' : '' }}" href="{{ route('rutas.index') }}">
                             <i class="bi bi-signpost-split"></i> Rutas
@@ -119,7 +119,7 @@
                     </li>
                 @endif
 
-                @if ($usuario->esAdministrador() || $usuario->esConsulta())
+                @if ($usuario->esAdministrador())
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('reportes.*') ? 'active' : '' }}" href="{{ route('reportes.index') }}">
                             <i class="bi bi-bar-chart"></i> Reportes
@@ -127,7 +127,7 @@
                     </li>
                 @endif
 
-                @if ($usuario->esAdministrador() || $usuario->esConsulta() || $usuario->esConductor())
+                @if ($usuario->esAdministrador() || $usuario->esConductor())
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('mimaparbl.*') ? 'active' : '' }}" href="{{ route('mimaparbl.index') }}">
                             <i class="bi bi-map"></i> MiMapaRBL
@@ -196,5 +196,6 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
 </body>
 </html>
